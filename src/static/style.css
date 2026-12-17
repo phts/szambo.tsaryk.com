@@ -35,6 +35,7 @@ hr {
     color: #000;
     content: attr(title);
     font-size: 8px;
+    min-width: 16px;
     padding: 3px;
     position: absolute;
     top: 90%;
