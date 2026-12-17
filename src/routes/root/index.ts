@@ -56,7 +56,11 @@ export const getRoot: Route =
         sort: {when: -1},
         filter: {severity: {$ne: Severity.Debug}},
       }),
-      {markAsPast: config.home.logsMarkAsPast}
+      {
+        markAsPast: config.home.logsMarkAsPast,
+        distanceForEmpty: config.levels.distanceForEmpty,
+        distanceForFull: config.levels.distanceForFull,
+      }
     )
     page.levels.forEach((v) => {
       page.chart.data.unshift({

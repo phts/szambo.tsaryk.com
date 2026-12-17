@@ -44,6 +44,8 @@ jobs:
           echo 'EMAILS_UNSTABLE_RESOLVED_TEXT="${{ vars.EMAILS_UNSTABLE_RESOLVED_TEXT }}"' >> .env
           echo 'LEVELS_CAPACITY=${{ vars.LEVELS_CAPACITY }}' >> .env
           echo 'LEVELS_MAX_AMOUNT=${{ vars.LEVELS_MAX_AMOUNT }}' >> .env
+          echo 'LEVELS_DISTANCE_FOR_EMPTY=${{ vars.LEVELS_DISTANCE_FOR_EMPTY }}' >> .env
+          echo 'LEVELS_DISTANCE_FOR_FULL=${{ vars.LEVELS_DISTANCE_FOR_FULL }}' >> .env
           echo 'LEVELS_REMOVAL_DAY=${{ vars.LEVELS_REMOVAL_DAY }}' >> .env
           echo 'LEVELS_TRIM_SAMPLES=${{ vars.LEVELS_TRIM_SAMPLES }}' >> .env
           echo 'LEVELS_WARNING_AT=${{ vars.LEVELS_WARNING_AT }}' >> .env

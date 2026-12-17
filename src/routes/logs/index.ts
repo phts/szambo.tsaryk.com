@@ -4,14 +4,19 @@ import {logsPage} from './logsPage'
 import {toViewModel} from './logsTable'
 
 export const getLogs: Route =
-  ({services}) =>
+  ({
+    services,
+    config: {
+      levels: {distanceForEmpty, distanceForFull},
+    },
+  }) =>
   async (req, res) => {
     const logs = toViewModel(
       await services.logs.toArray({
         limit: 1000,
         sort: {when: -1},
       }),
-      {markAsPast: false}
+      {markAsPast: false, distanceForEmpty, distanceForFull}
     )
     res.send(logsPage({logs}))
   }

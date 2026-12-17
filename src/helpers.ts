@@ -24,3 +24,15 @@ export function calcRange(samples: number[], trimSamples: number) {
   const trimmed = samples.slice(trimSamples, -trimSamples)
   return trimmed[trimmed.length - 1] - trimmed[0]
 }
+
+export function distanceToLevel(distance: number, config: {distanceForEmpty: number; distanceForFull: number}) {
+  if (distance >= config.distanceForEmpty) {
+    return 0
+  }
+  if (distance <= config.distanceForFull) {
+    return 100
+  }
+  const level = config.distanceForEmpty - distance
+  const height = config.distanceForEmpty - config.distanceForFull
+  return Math.round((level / height) * 100)
+}

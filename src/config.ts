@@ -28,6 +28,8 @@ export interface Config {
   }
   levels: {
     capacity: number
+    distanceForEmpty: number
+    distanceForFull: number
     maxAmount: number
     removalDay: number
     trimSamples: number
@@ -75,6 +77,8 @@ export function getConfig(): Config {
     EMAILS_UNSTABLE_RESOLVED_SUBJECT,
     EMAILS_UNSTABLE_RESOLVED_TEXT,
     LEVELS_CAPACITY,
+    LEVELS_DISTANCE_FOR_EMPTY,
+    LEVELS_DISTANCE_FOR_FULL,
     LEVELS_MAX_AMOUNT,
     LEVELS_REMOVAL_DAY,
     LEVELS_TRIM_SAMPLES,
@@ -185,6 +189,8 @@ export function getConfig(): Config {
     },
     levels: {
       capacity: parseFloat(LEVELS_CAPACITY),
+      distanceForEmpty: parseFloat(String(LEVELS_DISTANCE_FOR_EMPTY)) || 182.0,
+      distanceForFull: parseFloat(String(LEVELS_DISTANCE_FOR_FULL)) || 39.0,
       maxAmount: parseInt(String(LEVELS_MAX_AMOUNT)) || 1000,
       removalDay: parseInt(String(LEVELS_REMOVAL_DAY)) || 4,
       trimSamples: parseInt(LEVELS_TRIM_SAMPLES),
